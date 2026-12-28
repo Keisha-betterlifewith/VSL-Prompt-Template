@@ -9,3 +9,6 @@ public/avatars/
 public/broll/
 reels/*/words.json
 reels/*/storyboard*
+reels/*/fixes.json
+reels/*/reel-config.json
+build/

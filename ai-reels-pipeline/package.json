@@ -1,0 +1,23 @@
+{
+  "name": "ai-reels-pipeline",
+  "version": "1.0.0",
+  "description": "Split-screen reels from real talking-head footage",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@remotion/cli": "^4.0.428",
+    "@remotion/google-fonts": "^4.0.428",
+    "@remotion/media": "^4.0.428",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.428",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}
