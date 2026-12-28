@@ -1,0 +1,11 @@
+# Public repo: keep footage, renders, scripts/transcripts and keys out
+.env
+node_modules/
+.venv/
+__pycache__/
+out/
+raw-footage/
+public/avatars/
+public/broll/
+reels/*/words.json
+reels/*/storyboard*
