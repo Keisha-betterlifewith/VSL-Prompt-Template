@@ -1,27 +1,54 @@
 #!/usr/bin/env python3
 """Generate B-roll with Gemini Omni (Google's replacement for the retired Veo models).
 Usage: GOOGLE_API_KEY=... generate_broll.py shots.json OUT_DIR [clip names...]
-Existing clips are never regenerated, so a re-run costs nothing for finished shots."""
-import base64, json, os, sys, time
+Runs as tracked background jobs: ids are saved in OUT_DIR/jobs.json, so a re-run resumes a
+job instead of paying for it twice. Existing clips are never regenerated."""
+import base64, json, os, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from google import genai
 MODEL = "gemini-omni-1.2-flash"
 spec = json.load(open(sys.argv[1])); out = sys.argv[2]; only = sys.argv[3:]
 os.makedirs(out, exist_ok=True)
-client = genai.Client(api_key=os.environ["GOOGLE_API_KEY"], http_options={"api_version": "v1beta"})
+jp = os.path.join(out, "jobs.json"); jobs = json.load(open(jp)) if os.path.exists(jp) else {}
+lock = threading.Lock()
+# Fail fast on a project without billing: the SDK would otherwise retry the 429 silently for minutes.
+import urllib.request, urllib.error
+def preflight():
+    """An invalid duration is rejected before anything is generated; a Free Tier project answers 429 instead."""
+    req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions", method="POST",
+        headers={"x-goog-api-key": os.environ["GOOGLE_API_KEY"], "content-type": "application/json"},
+        data=json.dumps({"model": MODEL, "background": True, "input": "x", "response_format": {"type": "video", "duration": "999s"}}).encode())
+    try: urllib.request.urlopen(req, timeout=30)
+    except urllib.error.HTTPError as e:
+        body = e.read().decode()
+        if e.code in (401, 403, 429): sys.exit(f"Cannot generate ({e.code}): {body[:400]}")
+preflight()
+client = genai.Client(api_key=os.environ["GOOGLE_API_KEY"], http_options={"api_version": "v1beta", "timeout": 60000})
 def run(s):
-    p = os.path.join(out, s["name"] + ".mp4")
-    if os.path.exists(p): return True
+    n = s["name"]; p = os.path.join(out, n + ".mp4")
+    if os.path.exists(p): return
     t = time.time()
     try:
-        r = client.interactions.create(model=MODEL, input=spec["style_prefix"] + " " + s["prompt"],
-            response_format={"type": "video", "aspect_ratio": "9:16", "resolution": "720p", "duration": s["duration"]})
-        v = r.output_video
-        if v is None or not v.data: print(s["name"], "no video returned", getattr(r, "status", "")); return False
-        open(p, "wb").write(base64.b64decode(v.data) if isinstance(v.data, str) else v.data)
-        print(s["name"], "ok", round(time.time() - t), "s", flush=True); return True
-    except Exception as e:
-        print(s["name"], "ERROR", str(e)[:500], flush=True); return False
+        if n not in jobs:
+            text = spec["style_prefix"] + " " + s["prompt"]; inp = text
+            if s.get("ref"):
+                inp = [{"type": "image", "mime_type": "image/jpeg", "data": base64.b64encode(open(s["ref"], "rb").read()).decode()},
+                       {"type": "text", "text": text}]
+            r = client.interactions.create(model=MODEL, input=inp, background=True,
+                response_format={"type": "video", "aspect_ratio": "9:16", "resolution": "720p", "duration": s["duration"]})
+            with lock: jobs[n] = r.id; json.dump(jobs, open(jp, "w"))
+            print(n, "submitted", r.status, flush=True)
+        while time.time() - t < 600:
+            r = client.interactions.get(jobs[n])
+            if r.status not in ("in_progress", "queued"): break
+            time.sleep(8)
+        v = getattr(r, "output_video", None)
+        if v is None: print(n, "no video:", r.status, str(getattr(r, "error", ""))[:300], flush=True); return
+        data = v.data
+        if not data and v.uri:
+            data = client.files.download(file=v.uri)
+        open(p, "wb").write(base64.b64decode(data) if isinstance(data, str) else data)
+        print(n, "ok", round(time.time() - t), "s", flush=True)
+    except Exception as e: print(n, "ERROR", type(e).__name__, str(e)[:500], flush=True)
 shots = [s for s in spec["shots"] if not only or s["name"] in only]
-if run(shots[0]):                       # first shot proves key + billing before the rest
-    with ThreadPoolExecutor(3) as ex: list(ex.map(run, shots[1:]))
+with ThreadPoolExecutor(3) as ex: list(ex.map(run, shots))

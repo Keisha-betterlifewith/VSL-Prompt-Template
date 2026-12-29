@@ -3,7 +3,9 @@ export const WIDTH = 1080;
 export const HEIGHT = 1920;
 export const TOP_HEIGHT = 960;
 export const BOTTOM_HEIGHT = 960;
-export const COLORS = { darkBg: '#080808', white: '#FFFFFF', amber: '#FFB800', red: '#E8445A', green: '#2ECC9A', divider: 'rgba(255,255,255,0.25)' };
-export const PURPLE = 'linear-gradient(135deg, #C030E0, #9B30FF)';
-export const FONT = 'Inter, system-ui, sans-serif';
+// Better Life With Keisha palette (Founder & Brand Intelligence Blueprint, Dec 2026)
+export const COLORS = { teal: '#07BDD6', gold: '#E8BF44', brown: '#4D2707', red: '#8B1509', black: '#050000', cream: '#FFF9EE', white: '#FFFFFF' };
+export const PANEL = 'linear-gradient(160deg, rgba(77,39,7,0.74) 0%, rgba(5,0,0,0.70) 100%)'; // see-through top panel
+export const HEAD = '"Cormorant Garamond", serif';
+export const FONT = 'Mulish, sans-serif'; // Mulish is the current name of Muli
 export const secToFrame = (sec: number) => Math.round(sec * FPS);

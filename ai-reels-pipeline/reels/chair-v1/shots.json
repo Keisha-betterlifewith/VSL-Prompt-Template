@@ -1,9 +1,47 @@
-{"style_prefix":"Vertical UGC-style smartphone footage, handheld with slight natural sway, realistic natural light, authentic lived-in setting, true-to-life skin texture. One continuous single-camera shot, no cuts. Medium shot: every face, and the hands, stay within the vertical middle of the frame with plenty of empty space above and below. Nobody talks to the camera. No on-screen text, no captions, no logos.",
-"shots":[
-{"name":"clip1","duration":"7s","prompt":"An attractive Black woman in her early 30s with natural curly hair and a casual cream sweater stands at her sunlit kitchen counter with a coffee mug. Her phone buzzes; she picks it up, reads it, exhales with a tired, knowing half-smile and shakes her head slightly, then starts typing a reply because she always says yes."},
-{"name":"clip2","duration":"8s","prompt":"An attractive Black man in his mid 30s with a short beard and a fitted olive t-shirt sits beside his friend, a Black woman in her 30s with braids, at a home dining table. He patiently shows her something on an open laptop, pointing at the screen. Midway she suddenly gets it: her face lights up and she smiles at him gratefully."},
-{"name":"clip3","duration":"4s","prompt":"Late at night, an attractive Black man in his late 20s with a low fade and a grey hoodie works on a laptop at a small desk lit by one warm lamp and the screen glow, dark window behind him. He rubs his tired eyes and keeps typing."},
-{"name":"clip4","duration":"4s","prompt":"Daytime office break room. An attractive Black woman in her 30s with long locs and a smart blouse has an open laptop in front of her and an untouched salad pushed to the side. She glances longingly at her lunch, sighs, and goes back to working on the laptop."},
-{"name":"clip5","duration":"5s","prompt":"Two attractive Black friends in their 30s in a bright living room: a woman with a short natural haircut thanks a man with a neat beard, touching his arm with real gratitude. He laughs modestly and waves his hand as if to say it was nothing."},
-{"name":"clip6","duration":"7s","prompt":"An attractive Black woman in her 30s with braids and a mustard top sits at a tidy home desk with plants, teaching on a video call on her laptop. She gestures warmly and confidently while explaining, then breaks into a proud, joyful smile."}
-]}
+{
+ "style_prefix": "Vertical UGC-style smartphone footage, handheld with slight natural sway, realistic natural light, authentic lived-in setting, true-to-life skin texture. One continuous single-camera shot, no cuts. Medium shot: every face, and the hands, stay within the vertical middle of the frame with plenty of empty space above and below. Nobody talks to the camera. No on-screen text, no captions, no logos.",
+ "shots": [
+  {
+   "name": "clip1",
+   "duration": "7s",
+   "prompt": "An attractive Black woman in her early 30s with natural curly hair and a casual cream sweater stands at her sunlit kitchen counter with a coffee mug. Her phone buzzes; she picks it up, reads it, exhales with a tired, knowing half-smile and shakes her head slightly, then starts typing a reply because she always says yes."
+  },
+  {
+   "name": "clip2",
+   "duration": "8s",
+   "prompt": "An attractive Black man in his mid 30s with a short beard and a fitted olive t-shirt sits beside his friend, a Black woman in her 30s with braids, at a home dining table. He patiently shows her something on an open laptop, pointing at the screen. Midway she suddenly gets it: her face lights up and she smiles at him gratefully."
+  },
+  {
+   "name": "clip3",
+   "duration": "4s",
+   "prompt": "Late at night, an attractive Black man in his late 20s with a low fade and a grey hoodie works on a laptop at a small desk lit by one warm lamp and the screen glow, dark window behind him. He rubs his tired eyes and keeps typing."
+  },
+  {
+   "name": "clip4",
+   "duration": "6s",
+   "prompt": "Daytime office break room. An attractive Black woman in her 30s with long locs and a smart blouse has an open laptop in front of her and an untouched salad pushed to the side. She glances longingly at her lunch, sighs, and goes back to working on the laptop."
+  },
+  {
+   "name": "clip5",
+   "duration": "5s",
+   "prompt": "Two attractive Black friends in their 30s in a bright living room: a woman with a short natural haircut thanks a man with a neat beard, touching his arm with real gratitude. He laughs modestly and waves his hand as if to say it was nothing."
+  },
+  {
+   "name": "clip6",
+   "duration": "7s",
+   "prompt": "An attractive Black woman in her 30s with braids and a mustard top sits at a tidy home desk with plants, teaching on a video call on her laptop. She gestures warmly and confidently while explaining, then breaks into a proud, joyful smile."
+  },
+  {
+   "name": "clip7",
+   "duration": "4s",
+   "ref": "raw-footage/refs/invoice.jpg",
+   "prompt": "Use the attached image as the reference for setting, wardrobe style and mood. In a bright upscale lobby, an attractive Black woman in her 30s in a cream blazer hands a one-page invoice to another attractive Black woman in her late 20s in a stylish blue denim suit. Both wear casual, stylish business attire. The second woman takes the page, looks at it and nods with a warm smile. The paper is the focus, passing between them in the middle of the frame."
+  },
+  {
+   "name": "clip8",
+   "duration": "7s",
+   "ref": "raw-footage/refs/teaching.jpg",
+   "prompt": "Use the attached image as the reference for setting, wardrobe style and mood. Two attractive Black women in their 30s sit across a wooden cafe table with coffee, notebooks and a laptop, lush plants behind them. The woman in the cream blazer is teaching: she explains with warm, confident hand gestures and points to the notebook, while the woman in the black blazer listens closely, takes notes and smiles as it clicks."
+  }
+ ]
+}

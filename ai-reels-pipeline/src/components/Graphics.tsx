@@ -1,43 +1,41 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame } from 'remotion';
-import { COLORS, FONT, FPS, PURPLE } from '../lib/constants';
+import { COLORS, FONT, FPS, HEAD, PANEL } from '../lib/constants';
 import type { BRollSegment } from '../lib/dynamic-config';
 
 const pop = (frame: number, delay = 0) =>
   spring({ frame: frame - delay, fps: FPS, config: { damping: 14, stiffness: 180 } });
 const Bg: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 35%, #2b1240 0%, #0c0712 70%)', fontFamily: FONT, alignItems: 'center', justifyContent: 'center', paddingBottom: 50 }}>
+  <AbsoluteFill style={{ background: PANEL, fontFamily: FONT, alignItems: 'center', justifyContent: 'center', paddingBottom: 50 }}>
     {children}
   </AbsoluteFill>
 );
 
+// Compact bill along the bottom of the hand-off clip, so faces and the paper stay visible.
 const Invoice: React.FC = () => {
-  const f = useCurrentFrame(); const s = pop(f, 1); const stamp = pop(f, 16);
-  const row = (a: string, b: string) => (
-    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 36, padding: '17px 0', borderBottom: '2px solid #eee', color: '#333', fontWeight: 600 }}><span>{a}</span><span>{b}</span></div>
-  );
-  return <Bg><div style={{ width: 780, background: '#fff', borderRadius: 28, padding: '42px 50px', transform: `translateY(${(1 - s) * 200}px) rotate(-2deg)`, opacity: Math.min(1, s), position: 'relative' }}>
-    <div style={{ fontSize: 62, fontWeight: 900, color: '#111', letterSpacing: '-0.03em', marginBottom: 14 }}>INVOICE</div>
-    {row('Years of helping people', '$0.00')}{row('Your time', '$0.00')}{row('Your knowledge', '$0.00')}
-    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 58, fontWeight: 900, paddingTop: 24, color: '#111' }}><span>Total</span><span style={{ color: COLORS.red }}>$0.00</span></div>
-    <div style={{ position: 'absolute', right: 36, top: 36, border: `7px solid ${COLORS.red}`, color: COLORS.red, borderRadius: 14, padding: '6px 20px', fontSize: 40, fontWeight: 900, transform: `rotate(8deg) scale(${interpolate(stamp, [0, 1], [2, 1])})`, opacity: Math.min(1, stamp) }}>NEVER SENT</div>
-  </div></Bg>;
+  const f = useCurrentFrame(); const s = pop(f, 3); const st = pop(f, 15);
+  return <AbsoluteFill style={{ fontFamily: FONT, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 92 }}>
+    <div style={{ width: 860, background: 'rgba(255,249,238,0.94)', borderRadius: 24, padding: '22px 44px 28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: `10px solid ${COLORS.gold}`, transform: `translateY(${(1 - s) * 160}px)`, opacity: Math.min(1, s) }}>
+      <div><div style={{ fontFamily: HEAD, fontSize: 68, fontWeight: 700, color: COLORS.brown, lineHeight: 1 }}>Invoice</div>
+        <div style={{ fontSize: 34, fontWeight: 800, color: COLORS.black, marginTop: 10 }}>Total: $0.00</div></div>
+      <div style={{ border: `7px solid ${COLORS.red}`, color: COLORS.red, borderRadius: 14, padding: '6px 22px', fontSize: 46, fontWeight: 900, transform: `rotate(-5deg) scale(${interpolate(st, [0, 1], [2, 1])})`, opacity: Math.min(1, st) }}>NEVER SENT</div>
+    </div></AbsoluteFill>;
 };
 
 const BigText: React.FC<{ lines: string[]; accent?: number }> = ({ lines, accent }) => {
   const f = useCurrentFrame();
   return <Bg>{lines.map((l, i) => { const s = pop(f, i * 5); return (
-    <div key={i} style={{ fontSize: 142, fontWeight: 900, lineHeight: 1.06, letterSpacing: '-0.04em', color: i === accent ? COLORS.amber : '#fff', transform: `scale(${s})`, opacity: Math.min(1, s), textAlign: 'center' }}>{l}</div>); })}</Bg>;
+    <div key={i} style={{ fontFamily: HEAD, fontStyle: 'italic', fontSize: 176, fontWeight: 700, lineHeight: 0.98, letterSpacing: '-0.02em', textShadow: '0 4px 24px rgba(5,0,0,.6)', color: i === accent ? COLORS.gold : '#fff', transform: `scale(${s})`, opacity: Math.min(1, s), textAlign: 'center' }}>{l}</div>); })}</Bg>;
 };
 
 const Chat: React.FC<{ text: string; typeSec: number }> = ({ text, typeSec }) => {
   const f = useCurrentFrame(); const s = pop(f);
   const n = Math.floor(interpolate(f, [12, 12 + typeSec * FPS], [0, text.length], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }));
-  return <Bg><div style={{ width: 900, background: '#fff', borderRadius: 44, padding: '44px 48px', transform: `scale(${0.85 + 0.15 * s})`, opacity: Math.min(1, s) }}>
-    <div style={{ fontSize: 34, fontWeight: 700, color: '#666', marginBottom: 30 }}>AI chat</div>
-    <div style={{ fontSize: 56, fontWeight: 800, color: '#111', textAlign: 'center', margin: '26px 0 46px', letterSpacing: '-0.02em' }}>What can I help with?</div>
-    <div style={{ background: '#f3f3f5', borderRadius: 34, padding: '34px 38px', minHeight: 250, fontSize: 46, lineHeight: 1.35, fontWeight: 600, color: '#222' }}>
-      {text.slice(0, n)}<span style={{ opacity: f % 16 < 9 ? 1 : 0, color: '#9B30FF' }}>|</span>
+  return <Bg><div style={{ width: 900, background: 'rgba(255,249,238,0.95)', borderRadius: 44, padding: '44px 48px', transform: `scale(${0.85 + 0.15 * s})`, opacity: Math.min(1, s) }}>
+    <div style={{ fontSize: 34, fontWeight: 700, color: COLORS.brown, marginBottom: 30 }}>AI chat</div>
+    <div style={{ fontFamily: HEAD, fontSize: 76, fontWeight: 700, color: COLORS.brown, textAlign: 'center', margin: '26px 0 46px', letterSpacing: '-0.02em' }}>What can I help with?</div>
+    <div style={{ background: '#fff', borderRadius: 34, padding: '34px 38px', minHeight: 250, fontSize: 46, lineHeight: 1.35, fontWeight: 600, color: '#222' }}>
+      {text.slice(0, n)}<span style={{ opacity: f % 16 < 9 ? 1 : 0, color: COLORS.teal }}>|</span>
     </div></div></Bg>;
 };
 
@@ -47,10 +45,10 @@ const CountWords: React.FC<{ words: { text: string; at: number }[] }> = ({ words
   return <Bg>
     <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '4px 30px', width: 980 }}>
       {words.map((w, i) => { const s = pop(f, Math.round(w.at * FPS)); return (
-        <span key={i} style={{ fontSize: 122, fontWeight: 900, letterSpacing: '-0.04em', lineHeight: 1.15, color: i === 3 || i === 4 ? COLORS.amber : '#fff', display: 'inline-block', transform: `scale(${s})`, opacity: Math.min(1, s) }}>{w.text}</span>); })}
+        <span key={i} style={{ fontFamily: HEAD, fontStyle: 'italic', fontSize: 148, fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.02, textShadow: '0 4px 24px rgba(5,0,0,.6)', color: i === 3 || i === 4 ? COLORS.gold : '#fff', display: 'inline-block', transform: `scale(${s})`, opacity: Math.min(1, s) }}>{w.text}</span>); })}
     </div>
     <div style={{ marginTop: 44, display: 'flex', gap: 14 }}>{words.map((_, i) => (
-      <div key={i} style={{ width: 74, height: 74, borderRadius: 37, fontSize: 38, fontWeight: 900, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', background: i < count ? PURPLE : 'rgba(255,255,255,0.14)' }}>{i + 1}</div>))}</div>
+      <div key={i} style={{ width: 74, height: 74, borderRadius: 37, fontSize: 38, fontWeight: 900, color: i < count ? COLORS.black : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', background: i < count ? COLORS.teal : 'rgba(255,255,255,0.14)' }}>{i + 1}</div>))}</div>
   </Bg>;
 };
 
@@ -58,9 +56,9 @@ const Cta: React.FC<{ keyword: string; revealSec: number }> = ({ keyword, reveal
   const f = useCurrentFrame(); const a = pop(f); const b = pop(f, Math.round(revealSec * FPS)); const pulse = 1 + 0.025 * Math.sin(f / 4);
   return <Bg>
     <div style={{ fontSize: 66, fontWeight: 800, color: '#fff', opacity: Math.min(1, a) }}>Comment</div>
-    <div style={{ background: PURPLE, borderRadius: 40, padding: '10px 74px 18px', fontSize: 200, fontWeight: 900, color: '#fff', letterSpacing: '-0.03em', transform: `scale(${a * pulse})`, margin: '12px 0 44px' }}>{keyword}</div>
-    <div style={{ background: '#fff', borderRadius: 30, padding: '26px 48px', transform: `translateY(${(1 - b) * 120}px)`, opacity: Math.min(1, b), textAlign: 'center' }}>
-      <div style={{ fontSize: 60, fontWeight: 900, color: '#111', letterSpacing: '-0.02em' }}>FREE 90-Day Roadmap</div>
+    <div style={{ background: COLORS.gold, borderRadius: 40, padding: '6px 74px 18px', fontSize: 190, fontWeight: 900, color: COLORS.black, letterSpacing: '-0.03em', transform: `scale(${a * pulse})`, margin: '12px 0 44px' }}>{keyword}</div>
+    <div style={{ background: COLORS.cream, borderRadius: 30, padding: '20px 48px 28px', transform: `translateY(${(1 - b) * 120}px)`, opacity: Math.min(1, b), textAlign: 'center' }}>
+      <div style={{ fontFamily: HEAD, fontSize: 76, fontWeight: 700, color: COLORS.brown }}>FREE 90-Day Roadmap</div>
     </div></Bg>;
 };
 

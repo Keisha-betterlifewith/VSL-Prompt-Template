@@ -9,6 +9,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@fontsource/cormorant-garamond": "^6.0.1",
+    "@fontsource/mulish": "^6.0.1",
     "@remotion/cli": "^4.0.428",
     "@remotion/google-fonts": "^4.0.428",
     "@remotion/media": "^4.0.428",
