@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reel cover from a real frame of the video. Two steps, run from the project root:
   cover.py frames VIDEO reels/ID          -> reels/ID/cover-frames.jpg (numbered by second; pick one by eye)
-  cover.py make VIDEO reels/ID SECOND     -> cuts out the subject, renders reels/ID/cover.json to out/ID-cover.png
+  cover.py make VIDEO reels/ID SECOND [OPT] (OPT=B2 reads cover-B2.json) -> cuts out the subject, renders reels/ID/cover.json to out/ID-cover.png
 Needs: pip install "rembg[cpu]" opencv-python-headless. The subject's face and body are never altered."""
 import glob, json, os, shutil, subprocess, sys, tempfile, urllib.request
 import cv2, numpy as np
@@ -26,6 +26,19 @@ if cmd == "frames":
 sec = sys.argv[4]; d = f"public/covers/{rid}"; os.makedirs(d, exist_ok=True); os.makedirs("out", exist_ok=True)
 tagf = d + "/second.txt"; cached = os.path.exists(tagf) and open(tagf).read() == sec   # text tweaks skip the slow cut-out
 if not cached: run("ffmpeg", "-v", "error", "-y", "-ss", sec, "-i", video, "-frames:v", "1", "-vf", "scale=1080:-1:flags=lanczos", d + "/frame.png")
+def render(c, name):
+    p = tempfile.mktemp(suffix=".json"); json.dump({"cover": c}, open(p, "w"))
+    b = sorted(glob.glob("/opt/pw-browsers/chromium_headless_shell-*/*/chrome-headless-shell"))
+    run("npx", "remotion", "still", "src/index.ts", "Cover", f"out/{name}-cover.png", "--props=" + p, "--log=error", *([f"--browser-executable={b[-1]}"] if b else []))
+    i = cv2.imread(f"out/{name}-cover.png")            # phone-size check: full cover beside the 3:4 profile-grid crop
+    a, g = cv2.resize(i, (360, 640), interpolation=cv2.INTER_AREA), cv2.resize(i[240:1680], (300, 400), interpolation=cv2.INTER_AREA)
+    s = np.full((640, 700, 3), 255, np.uint8); s[:, :360] = a; s[120:520, 385:685] = g; cv2.imwrite(f"out/{name}-cover-check.jpg", s)
+    print(f"out/{name}-cover.png")
+opt = sys.argv[5] if len(sys.argv) > 5 else ""        # e.g. B2 reads cover-B2.json
+conf = json.load(open(f"{reel}/cover{'-' + opt if opt else ''}.json"))
+if conf.get("layout") == "chest":
+    fr = f"{d}/chest-{sec}.png"; run("ffmpeg", "-v", "error", "-y", "-ss", sec, "-i", video, "-frames:v", "1", "-vf", "scale=1080:-1:flags=lanczos", fr)
+    conf.update(frame=fr[len("public/"):], subject=""); render(conf, rid + ("-" + opt if opt else "")); sys.exit()
 m = os.path.expanduser("~/.u2net/birefnet-general-lite.onnx")
 if not os.path.exists(m):
     os.makedirs(os.path.dirname(m), exist_ok=True)
@@ -34,7 +47,6 @@ if not cached:
     from rembg import new_session, remove
     open(d + "/subject.png", "wb").write(remove(open(d + "/frame.png", "rb").read(), session=new_session("birefnet-general-lite"), post_process_mask=False))
     open(tagf, "w").write(sec)
-conf = json.load(open(reel + "/cover.json"))
 if conf.get("clothes"):
     # "clothes": [[x, y], ...] points (1080x1920 frame) on clothing the cut-out missed; same-colored cloth there is put back.
     im = cv2.imread(d + "/frame.png"); sub = cv2.imread(d + "/subject.png", cv2.IMREAD_UNCHANGED)
@@ -57,10 +69,4 @@ fill = cv2.resize(cv2.GaussianBlur(cv2.inpaint(sm, ma, 5, cv2.INPAINT_TELEA), (0
 w = cv2.GaussianBlur(cv2.resize(ma, (f.shape[1], f.shape[0])), (0, 0), 14)[:, :, None] / 255.0
 cv2.imwrite(d + "/room.png", cv2.GaussianBlur((f * (1 - w) + fill * w).astype(np.uint8), (0, 0), 11))
 c = conf; c.update(frame=f"covers/{rid}/frame.png", subject=f"covers/{rid}/{subject}", room=f"covers/{rid}/room.png")
-p = tempfile.mktemp(suffix=".json"); json.dump({"cover": c}, open(p, "w"))
-b = sorted(glob.glob("/opt/pw-browsers/chromium_headless_shell-*/*/chrome-headless-shell"))
-run("npx", "remotion", "still", "src/index.ts", "Cover", f"out/{rid}-cover.png", "--props=" + p, "--log=error", *([f"--browser-executable={b[-1]}"] if b else []))
-i = cv2.imread(f"out/{rid}-cover.png")                # phone-size check: full cover beside the 3:4 profile-grid crop
-a, g = cv2.resize(i, (360, 640), interpolation=cv2.INTER_AREA), cv2.resize(i[240:1680], (300, 400), interpolation=cv2.INTER_AREA)
-s = np.full((640, 700, 3), 255, np.uint8); s[:, :360] = a; s[120:520, 385:685] = g; cv2.imwrite(f"out/{rid}-cover-check.jpg", s)
-print(f"out/{rid}-cover.png")
+render(c, rid + ("-" + opt if opt else ""))

@@ -12,6 +12,7 @@ export interface CoverConfig {
   tag?: string;               // short payoff line on the gold strip
   handle?: string;
   hookStyle?: 'caps' | 'italic';
+  underline?: boolean;        // gold stroke under the hook
   hookSize?: number; hookTop?: number; subjectY?: number; subjectX?: number; subjectScale?: number; tagTop?: number;
 }
 const abs = (top: number, more: React.CSSProperties = {}): React.CSSProperties => ({ position: 'absolute', top, left: 0, width: '100%', ...more });
@@ -33,6 +34,7 @@ export const Cover: React.FC<{ cover: CoverConfig }> = ({ cover: c }) => {
     : <div style={{ fontFamily: HEAD, fontStyle: italic ? 'normal' : 'italic', fontWeight: 700, fontSize: 96, lineHeight: 1, color: layout === 'chest' ? COLORS.gold : COLORS.cream, marginBottom: 6, textShadow: '0 4px 20px rgba(5,0,0,.8)' }}>{c.lead}</div>) : null;
   const text = <div style={abs(c.hookTop ?? D.top, left ? { paddingLeft: 70 } : { textAlign: 'center' })}>
     {lead}{hook}
+    {c.underline ? <svg width={620} height={44} viewBox="0 0 620 44" style={{ display: 'block', margin: left ? '40px 0 0' : '46px auto 0' }}><path d="M8 30 C 160 6, 420 4, 612 18 C 460 16, 300 22, 190 38" fill="none" stroke={COLORS.gold} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" /></svg> : null}
     {c.tail ? <span style={{ display: 'inline-block', marginTop: 78, background: COLORS.cream, color: COLORS.brown, fontFamily: FONT, fontWeight: 900, fontSize: 50, padding: '8px 24px 12px' }}>{c.tail}</span> : null}
   </div>;
   const shade = c.shade ?? 0.42;

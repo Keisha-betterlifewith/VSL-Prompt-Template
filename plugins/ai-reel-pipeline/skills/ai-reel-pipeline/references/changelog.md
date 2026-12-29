@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 (December 2026)
+- Covers: the `chest` style is preferred; 3 to 5 options are offered in that style, with different hooks and expressions. Added a gold
+  underline option.
+
 ## 1.1.0 (December 2026)
 - New `thumbnail-reel` skill, stacked at the front of the pipeline: a branded cover for every reel, with Keisha as the subject from a
   real frame, teal hook and contrasting supporting words. Three layouts to start; the look changes with each hook and subject.

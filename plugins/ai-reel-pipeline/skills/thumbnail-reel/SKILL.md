@@ -9,7 +9,7 @@ Every reel gets a matching cover, made first, before the edit. It sets the hook 
 
 ## Rules Keisha has set
 - **Every cover looks different.** The hook and the subject decide the layout, frame, expression and type style. Never stamp the same
-  template on every reel, and do not use the same layout twice in a row. The colors and fonts are what make them a family.
+  template on every reel. The colors and fonts are what make them a family.
 - **Subject:** Keisha, in a real frame pulled from the reel, unless Keisha names someone or something else. Never generate, swap or
   retouch the face or body. If another person is requested, the pipeline's B-roll rule applies: Black men or women.
 - **Hook words:** signature teal `#07BDD6`, the biggest thing on the cover.
@@ -21,6 +21,12 @@ Every reel gets a matching cover, made first, before the edit. It sets the hook 
 - Keisha's reference images are examples to model after, not to copy: a small lead-in line above a big serif hook, the subject
   overlapping the type for depth, one short tag, plenty of clean space.
 
+- **Preferred style: `chest`.** Untouched frame, gold lead-in, teal hook across the chest, optional gold tag on top. Keep covers fresh
+  inside this style by changing the hook, expression, italic or capitals, tag or gold underline, and size. Use the other layouts only
+  if Keisha asks or the subject is not Keisha.
+- **Offer options.** Show 3 to 5 covers in the preferred style, each with a different hook from Keisha's own words and a different
+  expression, and let Keisha pick.
+
 ## Choosing a look
 
 | Layout | Looks like | Good for |
@@ -29,7 +35,7 @@ Every reel gets a matching cover, made first, before the edit. It sets the hook 
 | `chest` | Untouched frame, italic hook across the chest | Personal stories, quotes, series, expressive faces |
 | `editorial` | Left-aligned mixed type with a small label | Mindset lessons, mistakes, lists, "the truth about" topics |
 
-Also vary `hookStyle` (`caps`, `italic`), sizes, and the frame's expression. If the hook calls for
+Also vary `hookStyle` (`caps`, `italic`), `underline` (gold stroke), sizes, and the frame's expression. If the hook calls for
 something these layouts cannot do (an object as the hero, a second person, a new composition), add a new layout to
 `src/Cover.tsx` rather than forcing the hook into an old one. Check the last few covers first so the new one stands apart.
 
@@ -44,8 +50,9 @@ skill describes, plus `pip install "rembg[cpu]" opencv-python-headless`. Run fro
 3. **Look and text:** pick the layout from the table, then write `reels/ID/cover.json`:
    `{"layout":"behind","lead":"you’ve been","hook":["WORKING","FOR FREE"],"tag":"Try these 7 words","handle":"@betterlifewithkeisha"}`
    Optional: `shade` (0-1, how much the room darkens behind text, 0.42), `hookStyle`, `tail` (label under an editorial hook), and pixel tweaks `hookSize`, `hookTop`, `subjectX`, `subjectY`,
-   `subjectScale`, `tagTop`. For a close call, render two or three looks and let Keisha choose.
-4. **Render:** `python3 scripts/cover.py make VIDEO reels/ID SECOND`. Output: `out/ID-cover.png` (1080x1920) and
+   `subjectScale`, `tagTop`.
+4. **Render each option:** (one at a time, the cut-out needs a lot of memory; `chest` covers do not need it) `python3 scripts/cover.py make VIDEO reels/ID SECOND [OPTION]`; option `B2` reads
+   `cover-B2.json`. Output: `out/ID-cover.png` (1080x1920) and
    `out/ID-cover-check.jpg` (phone size, plus the 3:4 profile-grid crop).
    If the cut-out drops part of the clothing (it often misses a sleeve), add points on that cloth in the 1080x1920 frame, for example
    `"clothes":[[60,1500],[1030,1500]]`, and render again. It is restored from the original frame. If the subject is shifted sideways or
