@@ -14,11 +14,12 @@ const Bg: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 // Compact bill along the bottom of the hand-off clip, so faces and the paper stay visible.
 const Invoice: React.FC = () => {
   const f = useCurrentFrame(); const s = pop(f, 3); const st = pop(f, 15);
-  return <AbsoluteFill style={{ fontFamily: FONT, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 92 }}>
-    <div style={{ width: 860, background: 'rgba(255,249,238,0.94)', borderRadius: 24, padding: '22px 44px 28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: `10px solid ${COLORS.gold}`, transform: `translateY(${(1 - s) * 160}px)`, opacity: Math.min(1, s) }}>
-      <div><div style={{ fontFamily: HEAD, fontSize: 68, fontWeight: 700, color: COLORS.brown, lineHeight: 1 }}>Invoice</div>
-        <div style={{ fontSize: 34, fontWeight: 800, color: COLORS.black, marginTop: 10 }}>Total: $0.00</div></div>
-      <div style={{ border: `7px solid ${COLORS.red}`, color: COLORS.red, borderRadius: 14, padding: '6px 22px', fontSize: 46, fontWeight: 900, transform: `rotate(-5deg) scale(${interpolate(st, [0, 1], [2, 1])})`, opacity: Math.min(1, st) }}>NEVER SENT</div>
+  // Small card in the top-right corner, so the paper being handed over stays in view.
+  return <AbsoluteFill style={{ fontFamily: FONT, alignItems: 'flex-end', paddingTop: 48, paddingRight: 44 }}>
+    <div style={{ width: 440, background: 'rgba(255,249,238,0.94)', borderRadius: 24, padding: '22px 32px 26px', borderBottom: `10px solid ${COLORS.gold}`, transform: `translateY(${(s - 1) * 160}px)`, opacity: Math.min(1, s) }}>
+      <div style={{ fontFamily: HEAD, fontSize: 64, fontWeight: 700, color: COLORS.brown, lineHeight: 1 }}>Invoice</div>
+      <div style={{ fontSize: 32, fontWeight: 800, color: COLORS.black, margin: '8px 0 16px' }}>Total: $0.00</div>
+      <div style={{ display: 'inline-block', border: `6px solid ${COLORS.red}`, color: COLORS.red, borderRadius: 14, padding: '4px 18px', fontSize: 44, fontWeight: 900, transform: `rotate(-4deg) scale(${interpolate(st, [0, 1], [2, 1])})`, opacity: Math.min(1, st) }}>NEVER SENT</div>
     </div></AbsoluteFill>;
 };
 
@@ -64,7 +65,7 @@ const Cta: React.FC<{ keyword: string; revealSec: number; offer: string }> = ({ 
 
 export const Bubble: React.FC<{ text: string }> = ({ text }) => {
   const s = pop(useCurrentFrame(), 2);
-  return <div style={{ position: 'absolute', left: 60, top: 70, maxWidth: 780, background: '#fff', color: '#111', fontFamily: FONT, fontSize: 52, fontWeight: 700, padding: '26px 40px', borderRadius: '44px 44px 44px 10px', transform: `scale(${s})`, transformOrigin: 'left bottom', boxShadow: '0 12px 40px rgba(0,0,0,.4)' }}>{text}</div>;
+  return <div style={{ position: 'absolute', left: 44, top: 36, whiteSpace: 'nowrap', background: '#fff', color: '#111', fontFamily: FONT, fontSize: 46, fontWeight: 700, padding: '20px 34px', borderRadius: '44px 44px 44px 10px', transform: `scale(${s})`, transformOrigin: 'left bottom', boxShadow: '0 12px 40px rgba(0,0,0,.4)' }}>{text}</div>;
 };
 
 export const Graphic: React.FC<{ seg: BRollSegment }> = ({ seg }) => {

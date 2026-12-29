@@ -2,6 +2,8 @@
 
 ## 1.2.1 (December 2026)
 - Clip generation waits and retries by itself when Google answers "high demand", and no longer mistakes a failed job for a finished one.
+- Invoice card and message bubble are smaller and sit at the top, so they never cover faces or the action. Scenes can set `objectPosition`
+  to frame a clip. Google allows a new paid account 40 video requests a day.
 - Covers: with a tall hat or cap, the gold tag goes under the hook (`tagTop` about 1612) so it does not cover the hat.
 
 ## 1.2.0 (December 2026)

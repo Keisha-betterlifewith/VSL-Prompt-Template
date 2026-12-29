@@ -85,6 +85,10 @@ Each reel lives in `reels/<reel-id>/`. Run commands from the project root.
   `generativelanguage.googleapis.com`, header `x-goog-api-key`). Never write it to the repo.
 - When Google is busy the script retries by itself. If a clip still says NOT MADE or "still running", run the same command again
   later: finished clips are skipped and running ones are collected, not paid for twice.
+- A new paid Google account (Tier 1) is limited to 40 video requests a day, and failed tries seem to count. The limit resets at midnight Pacific.
+  Plan about one reel a day until the tier goes up.
+- Text and cards must not cover a face or the action of the scene. Set `objectPosition` (for example `center 20%`) on a storyboard scene to
+  frame it. If a clip comes back with a border, crop to the picture instead of paying for a new one.
 - Clip length must cover the scene plus 0.2s. Keep faces in the vertical middle: the top half crops a 9:16 clip.
 - No Google billing? Offer Higgsfield if it is connected (check the credit cost first), or photos with gentle motion plus
   branded text scenes. Let Keisha choose.
