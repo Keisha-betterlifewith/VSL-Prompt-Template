@@ -33,6 +33,10 @@ wins:** it holds the changes Keisha has made since.
 - Text scenes in the top half sit on a slightly transparent panel with that scene's own clip moving behind it.
 - On-screen copy: no em dashes, no hustle language, no income promises, no invented results or testimonials.
 
+**Cover**
+- Every reel has a cover graphic that matches it: Keisha as the subject from a real frame, teal hook, contrasting colors for the other
+  words. Each cover's look follows its own hook and subject, so no two match exactly. Full rules in the `thumbnail-reel` skill.
+
 **Approvals**
 - Ask questions one at a time.
 - Show the storyboard and the cost, and get a yes, before generating any paid clip. Stay under the approved amount.
@@ -50,24 +54,26 @@ rename `gitignore.txt` to `.gitignore`, run `npm install`, and
 `pip install sherpa-onnx soundfile numpy "google-genai>=2.21.0"`.
 Each reel lives in `reels/<reel-id>/`. Run commands from the project root.
 
-1. **Transcribe the original**: `python3 scripts/transcribe.py VIDEO reels/ID/raw-words.json`. It gives word timings and a
+1. **Cover first [GATE]**: run the `thumbnail-reel` skill (`../thumbnail-reel/SKILL.md`). Every reel gets a matching cover before the edit
+   starts. Its first step needs the transcript from step 2, so run that command first and reuse it.
+2. **Transcribe the original**: `python3 scripts/transcribe.py VIDEO reels/ID/raw-words.json`. It gives word timings and a
    Whisper cross-check. Watch the frames too.
-2. **Cut**: write `reels/ID/edl.json` (`speed`, `max_pause`, `keep: [{start,end}]`), picking the best take of each line,
+3. **Cut**: write `reels/ID/edl.json` (`speed`, `max_pause`, `keep: [{start,end}]`), picking the best take of each line,
    then `python3 scripts/cut.py VIDEO reels/ID/edl.json public/avatars/ID.mp4`. Use 1.1x speed, up to about 1.13x if that
    saves a line. Must be 45 seconds or less.
-3. **Transcribe the cut** to `reels/ID/words.json`. Timings are now final; never rescale them. Confirm no words were clipped.
-4. **Check the promises.** If Keisha says "seven words" or "three steps", count them. Confirm any comment keyword that two
+4. **Transcribe the cut** to `reels/ID/words.json`. Timings are now final; never rescale them. Confirm no words were clipped.
+5. **Check the promises.** If Keisha says "seven words" or "three steps", count them. Confirm any comment keyword that two
    transcripts hear differently. Raise a mismatch as a question; do not change it silently.
-5. **Fix captions**: `reels/ID/fixes.json` maps word index to corrected text (names, ChatGPT, quotes, the CTA keyword in capitals).
-6. **Storyboard [GATE]**: 10-15 scenes, a new visual each, in `reels/ID/storyboard.json`, with prompts in `shots.json`.
+6. **Fix captions**: `reels/ID/fixes.json` maps word index to corrected text (names, ChatGPT, quotes, the CTA keyword in capitals).
+7. **Storyboard [GATE]**: 10-15 scenes, a new visual each, in `reels/ID/storyboard.json`, with prompts in `shots.json`.
    Formats are in `references/data-formats.md`. Show Keisha a simple table (line said, visual) and the cost.
-7. **Generate B-roll [GATE: cost approved]**: `GOOGLE_API_KEY=... python3 scripts/generate_broll.py reels/ID/shots.json public/broll/clips`.
+8. **Generate B-roll [GATE: cost approved]**: `GOOGLE_API_KEY=... python3 scripts/generate_broll.py reels/ID/shots.json public/broll/clips`.
    View frames from every clip and check them against the rules above. Redo only the ones that fail.
-8. **Assemble**: `python3 scripts/assemble.py reels/ID`. It blocks on reels over 45s, gaps, missing or short clips, repeated
+9. **Assemble**: `python3 scripts/assemble.py reels/ID`. It blocks on reels over 45s, gaps, missing or short clips, repeated
    visuals and em dashes.
-9. **Render**: `bash scripts/render.sh reels/ID`. Output is `out/ID.mp4` plus a review sheet.
-10. **Review [GATE]**: check the sheet, duration, audio, caption spelling and brand rules. Fix and re-render, 3 rounds at most.
-    Then send Keisha the video.
+10. **Render**: `bash scripts/render.sh reels/ID`. Output is `out/ID.mp4` plus a review sheet.
+11. **Review [GATE]**: check the sheet, duration, audio, caption spelling and brand rules. Fix and re-render, 3 rounds at most.
+    Then send Keisha the video with its cover.
 
 ## B-roll generation notes
 

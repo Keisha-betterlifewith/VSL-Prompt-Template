@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 (December 2026)
+- New `thumbnail-reel` skill, stacked at the front of the pipeline: a branded cover for every reel, with Keisha as the subject from a
+  real frame, teal hook and contrasting supporting words. Three layouts to start; the look changes with each hook and subject.
+
 ## 1.0.0 (December 2026), from editing the "Chair" reel
 - Base: BLWK AI Reels Pipeline document.
 - Uses Keisha's own footage and voice instead of a HeyGen avatar.

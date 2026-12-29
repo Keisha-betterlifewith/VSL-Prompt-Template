@@ -12,3 +12,6 @@ reels/*/storyboard*
 reels/*/fixes.json
 reels/*/reel-config.json
 build/
+public/covers/
+reels/*/cover*
+public/broll/standin/
