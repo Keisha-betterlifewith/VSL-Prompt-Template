@@ -11,3 +11,5 @@
 - Text scenes sit on a slightly transparent panel with a B-roll clip moving behind it.
 - People wear casual, stylish business attire where the scene calls for it.
 - On-screen copy follows the Brand Blueprint: no em dashes, no hustle language, no income promises.
+- One visual per scene: never repeat a clip or picture within a reel. A reference photo is used only in the
+  scene it relates to (example: two women at a cafe table only where the script is about teaching).
