@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.2 (December 2026)
+- Voice speed is 1.05x at most. If a reel runs over 45 seconds, a line is cut instead of speeding Keisha up.
+
 ## 1.2.1 (December 2026)
 - Clip generation waits and retries by itself when Google answers "high demand", and no longer mistakes a failed job for a finished one.
 - Invoice card and message bubble are smaller and sit at the top, so they never cover faces or the action. Scenes can set `objectPosition`

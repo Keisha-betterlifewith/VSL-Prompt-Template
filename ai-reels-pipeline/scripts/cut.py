@@ -3,7 +3,7 @@
 Usage: cut.py SOURCE EDL.json OUT.mp4"""
 import json, re, subprocess, sys
 src, edl, out = sys.argv[1:4]
-E = json.load(open(edl)); speed = E.get("speed", 1.1); gap = E.get("max_pause", 0.12)
+E = json.load(open(edl)); speed = E.get("speed", 1.05); gap = E.get("max_pause", 0.12)
 log = subprocess.run(["ffmpeg", "-i", src, "-vn", "-af", "silencedetect=n=-34dB:d=0.2", "-f", "null", "-"],
                      capture_output=True, text=True).stderr
 sil = list(zip(map(float, re.findall(r"silence_start: (-?[\d.]+)", log)),

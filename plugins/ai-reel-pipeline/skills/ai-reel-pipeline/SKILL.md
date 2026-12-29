@@ -59,8 +59,8 @@ Each reel lives in `reels/<reel-id>/`. Run commands from the project root.
 2. **Transcribe the original**: `python3 scripts/transcribe.py VIDEO reels/ID/raw-words.json`. It gives word timings and a
    Whisper cross-check. Watch the frames too.
 3. **Cut**: write `reels/ID/edl.json` (`speed`, `max_pause`, `keep: [{start,end}]`), picking the best take of each line,
-   then `python3 scripts/cut.py VIDEO reels/ID/edl.json public/avatars/ID.mp4`. Use 1.1x speed, up to about 1.13x if that
-   saves a line. Must be 45 seconds or less.
+   then `python3 scripts/cut.py VIDEO reels/ID/edl.json public/avatars/ID.mp4`. Keep Keisha's natural pace: 1.05x speed at most (1.12x was too
+   fast for Keisha). Must be 45 seconds or less: to save time cut a line, never speed up the voice, and say which line.
 4. **Transcribe the cut** to `reels/ID/words.json`. Timings are now final; never rescale them. Confirm no words were clipped.
 5. **Check the promises.** If Keisha says "seven words" or "three steps", count them. Confirm any comment keyword that two
    transcripts hear differently. Raise a mismatch as a question; do not change it silently.
