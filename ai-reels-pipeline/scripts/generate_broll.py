@@ -24,7 +24,15 @@ def preflight():
         if e.code in (401, 403, 429): sys.exit(f"Cannot generate ({e.code}): {body[:400]}")
 preflight()
 client = genai.Client(api_key=os.environ["GOOGLE_API_KEY"], http_options={"api_version": "v1beta", "timeout": 60000})
-def run(s):
+def run(s, tries=4):
+    """Failed jobs are dropped so they can be sent again; "high demand" failures wait and retry by themselves."""
+    for k in range(tries):
+        why = attempt(s)
+        if not why: return
+        if "UNAVAILABLE" not in why and "high demand" not in why: break
+        if k < tries - 1: print(s["name"], "Google is busy, retrying", flush=True); time.sleep(30 * (k + 1))
+    print(s["name"], "NOT MADE:", why, flush=True)
+def attempt(s):
     n = s["name"]; p = os.path.join(out, n + ".mp4")
     if os.path.exists(p): return
     t = time.time()
@@ -43,12 +51,15 @@ def run(s):
             if r.status not in ("in_progress", "queued"): break
             time.sleep(8)
         v = getattr(r, "output_video", None)
-        if v is None: print(n, "no video:", r.status, str(getattr(r, "error", ""))[:300], flush=True); return
+        if v is None:
+            if r.status in ("in_progress", "queued"): return "still running at Google; run again later to collect it"
+            with lock: jobs.pop(n, None); json.dump(jobs, open(jp, "w"))
+            return f"{r.status} " + str(getattr(r, "errors", None) or getattr(r, "error", "") or r)[-400:]
         data = v.data
         if not data and v.uri:
             data = client.files.download(file=v.uri)
         open(p, "wb").write(base64.b64decode(data) if isinstance(data, str) else data)
         print(n, "ok", round(time.time() - t), "s", flush=True)
-    except Exception as e: print(n, "ERROR", type(e).__name__, str(e)[:500], flush=True)
+    except Exception as e: return f"{type(e).__name__} {str(e)[:500]}"
 shots = [s for s in spec["shots"] if not only or s["name"] in only]
 with ThreadPoolExecutor(3) as ex: list(ex.map(run, shots))

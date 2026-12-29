@@ -24,6 +24,7 @@ Every reel gets a matching cover, made first, before the edit. It sets the hook 
 - **Preferred style: `chest`.** Untouched frame, gold lead-in, teal hook across the chest, optional gold tag on top. Keep covers fresh
   inside this style by changing the hook, expression, italic or capitals, tag or gold underline, and size. Use the other layouts only
   if Keisha asks or the subject is not Keisha.
+- If a tall hat reaches the tag, put the tag under the hook instead (`tagTop` about 1612) and keep it clear of letter tails.
 - **Offer options.** Show 3 to 5 covers in the preferred style, each with a different hook from Keisha's own words and a different
   expression, and let Keisha pick.
 

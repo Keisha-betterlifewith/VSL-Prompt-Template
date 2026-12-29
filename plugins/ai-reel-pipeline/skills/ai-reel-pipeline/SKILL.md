@@ -83,6 +83,8 @@ Each reel lives in `reels/<reel-id>/`. Run commands from the project root.
   this first and stops with a clear message.
 - Never ask for the key in chat. In a cloud session use the secure credential form (host
   `generativelanguage.googleapis.com`, header `x-goog-api-key`). Never write it to the repo.
+- When Google is busy the script retries by itself. If a clip still says NOT MADE or "still running", run the same command again
+  later: finished clips are skipped and running ones are collected, not paid for twice.
 - Clip length must cover the scene plus 0.2s. Keep faces in the vertical middle: the top half crops a 9:16 clip.
 - No Google billing? Offer Higgsfield if it is connected (check the credit cost first), or photos with gentle motion plus
   branded text scenes. Let Keisha choose.

@@ -1,0 +1,85 @@
+{
+ "style_prefix": "Vertical UGC-style smartphone footage, handheld with slight natural sway, realistic natural light, authentic lived-in setting, true-to-life skin texture. One continuous single-camera shot, no cuts. Medium shot: every face, and the hands, stay within the vertical middle of the frame with plenty of empty space above and below. Nobody talks to the camera. No on-screen text, no captions, no logos.",
+ "shots": [
+  {
+   "name": "g01-hiding",
+   "duration": "3s",
+   "prompt": "An attractive Black woman in her 30s with a short curly afro and a camel blazer sits at a small home desk, slowly lowers her phone from a selfie pose and sighs, glancing away from the lens."
+  },
+  {
+   "name": "g02-hiding-spot",
+   "duration": "4s",
+   "prompt": "An attractive Black man in his 30s with a neat fade and a cream knit polo tidies an already perfect desk, straightening a pen, then a notebook, avoiding his closed laptop."
+  },
+  {
+   "name": "g03-photo",
+   "duration": "3s",
+   "prompt": "An attractive Black woman in her late 20s with a sleek ponytail and a burgundy blazer takes a selfie by a bright window, checks it, frowns slightly and lifts the phone to try again."
+  },
+  {
+   "name": "g04-logo",
+   "duration": "3s",
+   "prompt": "An attractive Black man in his late 20s with short twists and a denim shirt sits at a kitchen table spreading out several small hand-drawn abstract shape sketches, comparing two of them."
+  },
+  {
+   "name": "g05-eleven",
+   "duration": "3s",
+   "prompt": "Night. An attractive Black woman in her 30s with a satin bonnet and a soft robe sits up in bed lit by laptop glow and a small lamp, rubbing her tired eyes."
+  },
+  {
+   "name": "g06-beige",
+   "duration": "5s",
+   "prompt": "Evening at a dining table. An attractive Black woman in her 40s with a silver tapered haircut and a black turtleneck holds up two almost identical beige paint swatch cards side by side, squints, swaps them, and still cannot decide."
+  },
+  {
+   "name": "g07-watched",
+   "duration": "5s",
+   "prompt": "Modern office meeting room with several Black professionals. In the foreground an attractive Black woman in her 30s with box braids and a grey blazer sits quietly with her lips pressed together while, softly out of focus behind her, a colleague presents a printed report and others applaud him."
+  },
+  {
+   "name": "g08-your-name",
+   "duration": "4s",
+   "prompt": "An attractive Black woman in her 30s with shoulder-length locs and a deep teal blouse sits alone at a home desk, runs her hand over a finished bound workbook with a plain blank cover, then quietly slides it into a drawer."
+  },
+  {
+   "name": "g09-scared",
+   "duration": "3s",
+   "prompt": "An attractive Black man in his 30s with a beard and a rust overshirt holds his phone, thumb hovering just above the screen, hesitates and takes a nervous breath."
+  },
+  {
+   "name": "g10-from-work",
+   "duration": "4s",
+   "prompt": "Bright office kitchen. Two attractive Black coworkers in their 30s, a woman in a white blouse and a man in a navy blazer, look at a phone together with raised eyebrows and then friendly, impressed smiles."
+  },
+  {
+   "name": "g11-let-them",
+   "duration": "3s",
+   "prompt": "An attractive Black woman in her 30s with a big natural afro and a mustard blazer taps her phone once with confidence, sets it face down on a cafe table and smiles, relieved."
+  },
+  {
+   "name": "g12-post-one",
+   "duration": "6s",
+   "prompt": "An attractive Black woman in her 40s with honey-blonde locs and a cream silk shirt sits on a sunny front step, scrolls her phone, stops on something that makes her smile, types with both thumbs and nods to herself. The phone screen faces away from the camera."
+  },
+  {
+   "name": "g13-ninety-days",
+   "duration": "5s",
+   "prompt": "An attractive Black man in his 40s with a salt-and-pepper beard and a charcoal sweater turns a page of a plain wall calendar in a home office, pauses, and looks at the blank months ahead, thoughtful. No readable writing."
+  },
+  {
+   "name": "g14-being-seen",
+   "duration": "3s",
+   "prompt": "An attractive Black woman in her 30s with long passion twists and a coral pantsuit speaks with joy to a small group of Black women in a bright community room; they smile and lean in."
+  },
+  {
+   "name": "g15-comment",
+   "duration": "4s",
+   "prompt": "An attractive Black woman in her late 20s with a low puff and a sage green blazer lies a blank planner open on a wooden desk beside a coffee, uncaps a gold pen and begins to write."
+  },
+  {
+   "name": "g16-great",
+   "duration": "3s",
+   "prompt": "An attractive Black woman in her 40s with a wide-brim tan hat and a white linen shirt walks down a sunlit city sidewalk toward the light, turns her head and laughs."
+  }
+ ]
+}
