@@ -23,10 +23,11 @@ const Invoice: React.FC = () => {
     </div></AbsoluteFill>;
 };
 
-const BigText: React.FC<{ lines: string[]; accent?: number }> = ({ lines, accent }) => {
+// `hook`: every line is on screen from the first frame, with the accent line in teal like the cover.
+const BigText: React.FC<{ lines: string[]; accent?: number; hook?: boolean }> = ({ lines, accent, hook }) => {
   const f = useCurrentFrame();
-  return <Bg>{lines.map((l, i) => { const s = pop(f, i * 5); return (
-    <div key={i} style={{ fontFamily: HEAD, fontStyle: 'italic', fontSize: 176, fontWeight: 700, lineHeight: 0.98, letterSpacing: '-0.02em', textShadow: '0 4px 24px rgba(5,0,0,.6)', color: i === accent ? COLORS.gold : '#fff', transform: `scale(${s})`, opacity: Math.min(1, s), textAlign: 'center' }}>{l}</div>); })}</Bg>;
+  return <Bg>{lines.map((l, i) => { const s = hook ? 1 : pop(f, i * 5); return (
+    <div key={i} style={{ fontFamily: HEAD, fontStyle: 'italic', fontSize: 176, fontWeight: 700, lineHeight: 0.98, letterSpacing: '-0.02em', textShadow: '0 4px 24px rgba(5,0,0,.6)', color: i === accent ? (hook ? COLORS.teal : COLORS.gold) : '#fff', transform: `scale(${s})`, opacity: Math.min(1, s), textAlign: 'center' }}>{l}</div>); })}</Bg>;
 };
 
 const Chat: React.FC<{ text: string; typeSec: number }> = ({ text, typeSec }) => {

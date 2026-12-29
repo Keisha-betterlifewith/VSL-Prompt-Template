@@ -31,6 +31,8 @@ wins:** it holds the changes Keisha has made since.
   Do not use the Glenn Hines wine/cream palette here.
 - Headlines Cormorant Garamond, text Muli (published today as Mulish).
 - Text scenes in the top half sit on a slightly transparent panel with that scene's own clip moving behind it.
+- When Keisha gives on-screen hook text, use it word for word as `bigText` with `"hook": true` on scene 1: the whole line shows from the
+  first frame, key phrase in teal. The reel must open on the first word of the hook. In storyboards sent to Keisha, write lines in full.
 - On-screen copy: no em dashes, no hustle language, no income promises, no invented results or testimonials.
 
 **Cover**
