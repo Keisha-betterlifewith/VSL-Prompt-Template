@@ -29,9 +29,14 @@ for a, b in zip(caps, caps[1:]):
     if b["startSec"] - a["endSec"] < 0.4: a["endSec"] = b["startSec"]
 segs = sb["segments"]; segs[-1]["endSec"] = round(dur, 3)
 err = []
+vis = [s.get("video") or s.get("image") for s in segs]
+if None in vis: err.append("every scene needs its own B-roll visual")
+rep = {v for v in vis if v and vis.count(v) > 1}
+if rep: err.append(f"repeated visuals: {sorted(rep)}")
 if dur > 45: err.append(f"over 45s: {dur}")
 for a, b in zip(segs, segs[1:]):
     if abs(a["endSec"] - b["startSec"]) > 0.1: err.append(f"gap at {a['endSec']}")
+if any("\u2014" in json.dumps(x, ensure_ascii=False) for x in (segs, caps)): err.append("em dash in on-screen text")
 for s in segs:
     if s.get("video"):
         p = "public/broll/clips/" + s["video"]

@@ -39,26 +39,26 @@ const Chat: React.FC<{ text: string; typeSec: number }> = ({ text, typeSec }) =>
     </div></div></Bg>;
 };
 
-const CountWords: React.FC<{ words: { text: string; at: number }[] }> = ({ words }) => {
+const CountWords: React.FC<{ words: { text: string; at: number }[]; accent?: number[] }> = ({ words, accent }) => {
   const f = useCurrentFrame();
   const count = words.filter((w) => f >= w.at * FPS).length;
   return <Bg>
     <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '4px 30px', width: 980 }}>
       {words.map((w, i) => { const s = pop(f, Math.round(w.at * FPS)); return (
-        <span key={i} style={{ fontFamily: HEAD, fontStyle: 'italic', fontSize: 148, fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.02, textShadow: '0 4px 24px rgba(5,0,0,.6)', color: i === 3 || i === 4 ? COLORS.gold : '#fff', display: 'inline-block', transform: `scale(${s})`, opacity: Math.min(1, s) }}>{w.text}</span>); })}
+        <span key={i} style={{ fontFamily: HEAD, fontStyle: 'italic', fontSize: 148, fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.02, textShadow: '0 4px 24px rgba(5,0,0,.6)', color: (accent ?? []).includes(i) ? COLORS.gold : '#fff', display: 'inline-block', transform: `scale(${s})`, opacity: Math.min(1, s) }}>{w.text}</span>); })}
     </div>
     <div style={{ marginTop: 44, display: 'flex', gap: 14 }}>{words.map((_, i) => (
       <div key={i} style={{ width: 74, height: 74, borderRadius: 37, fontSize: 38, fontWeight: 900, color: i < count ? COLORS.black : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', background: i < count ? COLORS.teal : 'rgba(255,255,255,0.14)' }}>{i + 1}</div>))}</div>
   </Bg>;
 };
 
-const Cta: React.FC<{ keyword: string; revealSec: number }> = ({ keyword, revealSec }) => {
+const Cta: React.FC<{ keyword: string; revealSec: number; offer: string }> = ({ keyword, revealSec, offer }) => {
   const f = useCurrentFrame(); const a = pop(f); const b = pop(f, Math.round(revealSec * FPS)); const pulse = 1 + 0.025 * Math.sin(f / 4);
   return <Bg>
     <div style={{ fontSize: 66, fontWeight: 800, color: '#fff', opacity: Math.min(1, a) }}>Comment</div>
     <div style={{ background: COLORS.gold, borderRadius: 40, padding: '6px 74px 18px', fontSize: 190, fontWeight: 900, color: COLORS.black, letterSpacing: '-0.03em', transform: `scale(${a * pulse})`, margin: '12px 0 44px' }}>{keyword}</div>
     <div style={{ background: COLORS.cream, borderRadius: 30, padding: '20px 48px 28px', transform: `translateY(${(1 - b) * 120}px)`, opacity: Math.min(1, b), textAlign: 'center' }}>
-      <div style={{ fontFamily: HEAD, fontSize: 76, fontWeight: 700, color: COLORS.brown }}>FREE 90-Day Roadmap</div>
+      <div style={{ fontFamily: HEAD, fontSize: 76, fontWeight: 700, color: COLORS.brown }}>{offer}</div>
     </div></Bg>;
 };
 

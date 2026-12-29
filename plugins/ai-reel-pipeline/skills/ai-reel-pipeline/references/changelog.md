@@ -1,0 +1,13 @@
+# Changelog
+
+## 1.0.0 (December 2026), from editing the "Chair" reel
+- Base: BLWK AI Reels Pipeline document.
+- Uses Keisha's own footage and voice instead of a HeyGen avatar.
+- B-roll shows Black men and women only, attractive adult models, UGC style, matched to the script.
+- Gemini Omni replaces Google Veo, which Google retired. Added a billing check and resumable jobs.
+- Better Life With Keisha brand colors and fonts replace the purple style.
+- Slightly transparent top panels with a clip moving behind them.
+- Invoice hand-off and cafe teaching scenes, based on Keisha's reference photos.
+- One visual per scene, no repeats; reference photos only where they relate. Checked at assembly.
+- Storyboard, cost and final video each need Keisha's approval. Nothing goes to Blotato before that.
+- Added pause trimming, two-model transcription and balanced captions.
