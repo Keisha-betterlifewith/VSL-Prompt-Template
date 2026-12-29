@@ -34,7 +34,29 @@ if not cached:
     from rembg import new_session, remove
     open(d + "/subject.png", "wb").write(remove(open(d + "/frame.png", "rb").read(), session=new_session("birefnet-general-lite"), post_process_mask=False))
     open(tagf, "w").write(sec)
-c = json.load(open(reel + "/cover.json")); c.update(frame=f"covers/{rid}/frame.png", subject=f"covers/{rid}/subject.png")
+conf = json.load(open(reel + "/cover.json"))
+if conf.get("clothes"):
+    # "clothes": [[x, y], ...] points (1080x1920 frame) on clothing the cut-out missed; same-colored cloth there is put back.
+    im = cv2.imread(d + "/frame.png"); sub = cv2.imread(d + "/subject.png", cv2.IMREAD_UNCHANGED)
+    lab = cv2.cvtColor(cv2.GaussianBlur(im, (0, 0), 3), cv2.COLOR_BGR2LAB).astype(np.float32); add = np.zeros(im.shape[:2], np.uint8)
+    for x, y in conf["clothes"]:
+        q = lab - lab[y, x]; near = ((np.hypot(q[..., 1], q[..., 2]) < 26) & (abs(q[..., 0]) < 75)).astype(np.uint8)
+        near[: int(im.shape[0] * .4)] = 0
+        n, lb = cv2.connectedComponents(cv2.morphologyEx(near, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)))
+        for k in range(1, n):
+            if k == lb[y, x] or (lb == k).sum() > 1500: add[lb == k] = 255
+    add = cv2.GaussianBlur(add, (0, 0), 1.6); al = np.maximum(sub[:, :, 3], add)
+    sub[:, :, :3] = np.where((add > sub[:, :, 3])[:, :, None], im, sub[:, :, :3]); sub[:, :, 3] = al
+    cv2.imwrite(d + "/subject-full.png", sub); subject = "subject-full.png"
+else: subject = "subject.png"
+# Clean room behind the subject: remove them, fill from the surroundings, then soften so it sits out of focus.
+f = cv2.imread(d + "/frame.png"); al = cv2.imread(f"{d}/{subject}", cv2.IMREAD_UNCHANGED)[:, :, 3]
+sm, ma = cv2.resize(f, (270, 480), interpolation=cv2.INTER_AREA), cv2.resize(al, (270, 480))
+ma = cv2.dilate((ma > 12).astype(np.uint8) * 255, np.ones((13, 13), np.uint8))
+fill = cv2.resize(cv2.GaussianBlur(cv2.inpaint(sm, ma, 5, cv2.INPAINT_TELEA), (0, 0), 7), (f.shape[1], f.shape[0]), interpolation=cv2.INTER_CUBIC)
+w = cv2.GaussianBlur(cv2.resize(ma, (f.shape[1], f.shape[0])), (0, 0), 14)[:, :, None] / 255.0
+cv2.imwrite(d + "/room.png", cv2.GaussianBlur((f * (1 - w) + fill * w).astype(np.uint8), (0, 0), 11))
+c = conf; c.update(frame=f"covers/{rid}/frame.png", subject=f"covers/{rid}/{subject}", room=f"covers/{rid}/room.png")
 p = tempfile.mktemp(suffix=".json"); json.dump({"cover": c}, open(p, "w"))
 b = sorted(glob.glob("/opt/pw-browsers/chromium_headless_shell-*/*/chrome-headless-shell"))
 run("npx", "remotion", "still", "src/index.ts", "Cover", f"out/{rid}-cover.png", "--props=" + p, "--log=error", *([f"--browser-executable={b[-1]}"] if b else []))
