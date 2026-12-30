@@ -15,3 +15,4 @@ build/
 public/covers/
 reels/*/cover*
 public/broll/standin/
+reels/*/post.json
