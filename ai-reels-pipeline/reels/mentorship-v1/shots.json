@@ -1,0 +1,85 @@
+{
+ "style_prefix": "Vertical UGC-style smartphone footage, handheld with slight natural sway, realistic natural light, authentic lived-in setting, true-to-life skin texture. One continuous single-camera shot, no cuts. Medium shot: every face, and the hands, stay within the vertical middle of the frame with plenty of empty space above and below. Nobody talks to the camera. The footage fills the entire vertical frame edge to edge, with no borders or graphics. No on-screen text, no captions, no logos.",
+ "shots": [
+  {
+   "name": "m01-cant-tell-you",
+   "duration": "4s",
+   "prompt": "Evening at a home desk lit by a laptop glow. An attractive Black woman in her 30s with shoulder-length twists and a plum blazer stares at the laptop, waiting for an answer, then sits back, unconvinced. The screen faces away from the camera."
+  },
+  {
+   "name": "m02-mentor",
+   "duration": "5s",
+   "prompt": "A bright studio table. An attractive Black woman in her 40s with a short silver natural and a cobalt blazer gently closes a laptop and turns to a younger Black woman in a cream blouse, listening closely as she speaks."
+  },
+  {
+   "name": "m03-hide",
+   "duration": "5s",
+   "prompt": "A home office. An attractive Black woman in her 30s with a sleek ponytail and a taupe knit dress slowly slides down in her chair until she is half hidden behind an open laptop, peeking over the top."
+  },
+  {
+   "name": "m04-email",
+   "duration": "4s",
+   "prompt": "A plain office cubicle. An attractive Black woman in her 30s with a curly bob and a pale yellow blouse types an email, stops, bites her lip and looks over her shoulder. The screen faces away from the camera."
+  },
+  {
+   "name": "m05-my-own-life",
+   "duration": "3s",
+   "prompt": "Late afternoon by an office window. An attractive Black man in his 30s with a short beard and a light blue shirt holds a small framed photo and looks out of the window with longing."
+  },
+  {
+   "name": "m06-permission",
+   "duration": "5s",
+   "prompt": "An office hallway. An attractive Black woman in her 30s with long box braids and an emerald blazer holds a sketchbook to her chest outside a closed door, raises her hand to knock, then lowers it."
+  },
+  {
+   "name": "m07-make-for-me",
+   "duration": "3s",
+   "prompt": "A co-working space. An attractive Black man in his 40s with a goatee and a burgundy sweater leans toward his laptop, shrugs and rubs his forehead."
+  },
+  {
+   "name": "m08-already-have",
+   "duration": "3s",
+   "prompt": "Morning light at a kitchen table. An attractive Black woman in her 40s with a wavy grey-streaked bob and a rose blouse pushes a laptop aside, looks up and begins to smile as she realizes something."
+  },
+  {
+   "name": "m09-calm-room",
+   "duration": "3s",
+   "prompt": "A meeting room. An attractive Black woman in her 40s with a low bun and a camel suit raises both open palms calmly, and the Black man across from her relaxes his shoulders and nods."
+  },
+  {
+   "name": "m10-hard-way",
+   "duration": "3s",
+   "prompt": "A small workshop. An attractive Black woman in her 50s with short locs and a denim shirt with rolled sleeves tightens a part on an old sewing machine with skilled, steady hands."
+  },
+  {
+   "name": "m11-wouldnt-bend",
+   "duration": "4s",
+   "prompt": "A dark wood conference table. An attractive Black woman in her 30s with a tapered cut and a white suit slides a blank contract back across the table, shakes her head no, and sits tall."
+  },
+  {
+   "name": "m12-personality",
+   "duration": "3s",
+   "prompt": "A backyard gathering at dusk. An attractive Black woman in her 30s with a big curly afro and a turquoise dress shrugs with a modest laugh while a friend squeezes her shoulder."
+  },
+  {
+   "name": "m13-assets",
+   "duration": "3s",
+   "prompt": "A sunlit loft. An attractive Black woman in her 40s with waist-length locs and a black tailored suit lifts her chin and looks ahead with quiet, growing pride."
+  },
+  {
+   "name": "m14-lived",
+   "duration": "3s",
+   "prompt": "A cozy living room. An attractive Black woman in her 60s with a silver braided crown and a deep red cardigan turns a page of an old photo album and smiles, moved."
+  },
+  {
+   "name": "m15-comment",
+   "duration": "4s",
+   "prompt": "A garden patio. An attractive Black woman in her 30s with finger waves and a lavender blazer types on her phone with both thumbs and smiles. The phone screen faces away from the camera."
+  },
+  {
+   "name": "m16-great",
+   "duration": "3s",
+   "prompt": "A bright doorway. An attractive Black man in his 30s with neat locs and a tan suit opens the door, steps out into the sunlight and smiles."
+  }
+ ]
+}
