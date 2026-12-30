@@ -1,6 +1,6 @@
 export type GraphicType = 'invoice' | 'bigText' | 'chat' | 'countWords' | 'cta';
 export interface BRollSegment {
-  video?: string; image?: string; graphic?: GraphicType; params?: Record<string, any>;
+  video?: string; image?: string; graphic?: GraphicType; graphicDelaySec?: number; params?: Record<string, any>;
   bubble?: string;            // text-message bubble over a clip
   startSec: number; endSec: number; objectPosition?: string;
   scaleFrom?: number; scaleTo?: number; videoStartSec?: number;

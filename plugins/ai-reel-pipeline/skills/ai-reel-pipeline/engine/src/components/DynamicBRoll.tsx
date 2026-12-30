@@ -13,7 +13,7 @@ const Segment: React.FC<{ seg: BRollSegment; frames: number; cf: number }> = ({ 
   return <AbsoluteFill style={{ opacity }}>
     {seg.video ? <OffthreadVideo muted src={staticFile(`broll/clips/${seg.video}`)} startFrom={Math.round((seg.videoStartSec ?? 0) * FPS)} style={style} /> : null}
     {seg.image ? <Img src={staticFile(`broll/${seg.image}`)} style={style} /> : null}
-    {seg.graphic ? <Graphic seg={seg} /> : null}
+    {seg.graphic ? <Sequence from={Math.round((seg.graphicDelaySec ?? 0) * FPS)}><Graphic seg={seg} /></Sequence> : null}
     {seg.bubble ? <Bubble text={seg.bubble} /> : null}
   </AbsoluteFill>;
 };

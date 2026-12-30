@@ -1,9 +1,11 @@
 # Changelog
 
-## 1.2.2 (December 2026)
+## 1.2.3 (December 2026)
 - Voice speed is 1.05x at most. If a reel runs over 45 seconds, a line is cut instead of speeding Keisha up.
 - Hook text can show in full from the first frame (`hook: true`), key phrase in teal.
 - Text panels are lighter, so the clip behind stays visible. `low: true` and `size` put big text under the faces.
+- `graphicDelaySec` holds a text panel until the word is spoken, so text never gives a line away early.
+- A clip that stalls twice at Google usually has too many people in it: simplify the scene.
 
 ## 1.2.1 (December 2026)
 - Clip generation waits and retries by itself when Google answers "high demand", and no longer mistakes a failed job for a finished one.
