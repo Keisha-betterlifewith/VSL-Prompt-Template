@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.5 (December 2026)
+- Clip generation stops at once when Google's daily limit (40 requests on Tier 1, resets midnight Pacific) is used up. Plan one
+  16-clip reel a day, two at most.
+- Scheduling: upload with a Blotato upload link, schedule dated reels first, then use the next free slot, then read the schedule back.
+
 ## 1.2.4 (December 2026)
 - `scripts/tilt.py` adds a free camera tilt inside a clip, so a face and a low prop (price tag, notebook) are both seen.
 - `graphicDelaySec` also holds a message bubble until the line is spoken. The call-to-action card takes a `size` for longer phrases.

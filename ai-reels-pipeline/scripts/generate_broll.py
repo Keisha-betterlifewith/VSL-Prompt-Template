@@ -24,6 +24,16 @@ def preflight():
         if e.code in (401, 403, 429): sys.exit(f"Cannot generate ({e.code}): {body[:400]}")
 preflight()
 client = genai.Client(api_key=os.environ["GOOGLE_API_KEY"], http_options={"api_version": "v1beta", "timeout": 60000})
+full = threading.Event()
+def submit(body):
+    """Plain request instead of the SDK, which retries a used-up daily limit silently for many minutes."""
+    if full.is_set(): raise RuntimeError("skipped: Google's daily limit is used up")
+    req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions", method="POST",
+        headers={"x-goog-api-key": os.environ["GOOGLE_API_KEY"], "content-type": "application/json"}, data=json.dumps(body).encode())
+    try: return json.load(urllib.request.urlopen(req, timeout=90))
+    except urllib.error.HTTPError as e:
+        if e.code == 429: full.set()
+        raise RuntimeError(f"{e.code} {e.read().decode()[:400]}")
 def run(s, tries=4):
     """Failed jobs are dropped so they can be sent again; "high demand" failures wait and retry by themselves."""
     for k in range(tries):
@@ -42,10 +52,10 @@ def attempt(s):
             if s.get("ref"):
                 inp = [{"type": "image", "mime_type": "image/jpeg", "data": base64.b64encode(open(s["ref"], "rb").read()).decode()},
                        {"type": "text", "text": text}]
-            r = client.interactions.create(model=MODEL, input=inp, background=True,
-                response_format={"type": "video", "aspect_ratio": "9:16", "resolution": "720p", "duration": s["duration"]})
-            with lock: jobs[n] = r.id; json.dump(jobs, open(jp, "w"))
-            print(n, "submitted", r.status, flush=True)
+            r = submit({"model": MODEL, "input": inp, "background": True,
+                "response_format": {"type": "video", "aspect_ratio": "9:16", "resolution": "720p", "duration": s["duration"]}})
+            with lock: jobs[n] = r["id"]; json.dump(jobs, open(jp, "w"))
+            print(n, "submitted", r.get("status"), flush=True)
         while time.time() - t < 600:
             r = client.interactions.get(jobs[n])
             if r.status not in ("in_progress", "queued"): break
