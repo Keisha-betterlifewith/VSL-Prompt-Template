@@ -6,6 +6,8 @@
 - Scheduling: upload with a Blotato upload link, schedule dated reels first, then use the next free slot, then read the schedule back.
 - Post in Keisha's Blotato slots (Eastern): Sun 6:22 PM, Mon 5:52 PM, Tue 6:12 PM, Wed 10:00 AM, Thu 5:12 PM, Fri 6:22 PM, Sat 12:12 PM.
   Do not pick other times.
+- Post every reel to Instagram, Facebook and TikTok. Keyword auto-replies run on Instagram and Facebook (one automation each). TikTok has
+  none, so its caption sends people to comment the keyword on Instagram. TikTok covers are a frame of the video, not the cover image.
 - Every Instagram post gets the AI label (`isAiGenerated: true`), because the B-roll is AI made. Keisha approved this for all reels so far.
 
 ## 1.2.4 (December 2026)
