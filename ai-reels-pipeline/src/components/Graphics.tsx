@@ -5,8 +5,8 @@ import type { BRollSegment } from '../lib/dynamic-config';
 
 const pop = (frame: number, delay = 0) =>
   spring({ frame: frame - delay, fps: FPS, config: { damping: 14, stiffness: 180 } });
-const Bg: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <AbsoluteFill style={{ background: PANEL, fontFamily: FONT, alignItems: 'center', justifyContent: 'center', paddingBottom: 50 }}>
+const Bg: React.FC<{ children: React.ReactNode; low?: boolean }> = ({ children, low }) => (
+  <AbsoluteFill style={{ background: PANEL, fontFamily: FONT, alignItems: 'center', justifyContent: low ? 'flex-end' : 'center', paddingBottom: low ? 84 : 50 }}>
     {children}
   </AbsoluteFill>
 );
@@ -23,11 +23,12 @@ const Invoice: React.FC = () => {
     </div></AbsoluteFill>;
 };
 
+// `low` puts the text under the faces in the clip.
 // `hook`: every line is on screen from the first frame, with the accent line in teal like the cover.
-const BigText: React.FC<{ lines: string[]; accent?: number; hook?: boolean }> = ({ lines, accent, hook }) => {
+const BigText: React.FC<{ lines: string[]; accent?: number; hook?: boolean; low?: boolean; size?: number }> = ({ lines, accent, hook, low, size = 176 }) => {
   const f = useCurrentFrame();
-  return <Bg>{lines.map((l, i) => { const s = hook ? 1 : pop(f, i * 5); return (
-    <div key={i} style={{ fontFamily: HEAD, fontStyle: 'italic', fontSize: 176, fontWeight: 700, lineHeight: 0.98, letterSpacing: '-0.02em', textShadow: '0 4px 24px rgba(5,0,0,.6)', color: i === accent ? (hook ? COLORS.teal : COLORS.gold) : '#fff', transform: `scale(${s})`, opacity: Math.min(1, s), textAlign: 'center' }}>{l}</div>); })}</Bg>;
+  return <Bg low={low}>{lines.map((l, i) => { const s = hook ? 1 : pop(f, i * 5); return (
+    <div key={i} style={{ fontFamily: HEAD, fontStyle: 'italic', fontSize: size, fontWeight: 700, lineHeight: 0.98, letterSpacing: '-0.02em', textShadow: '0 4px 24px rgba(5,0,0,.6)', color: i === accent ? (hook ? COLORS.teal : COLORS.gold) : '#fff', transform: `scale(${s})`, opacity: Math.min(1, s), textAlign: 'center' }}>{l}</div>); })}</Bg>;
 };
 
 const Chat: React.FC<{ text: string; typeSec: number }> = ({ text, typeSec }) => {
