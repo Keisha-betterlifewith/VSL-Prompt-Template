@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.4 (December 2026)
+- `scripts/tilt.py` adds a free camera tilt inside a clip, so a face and a low prop (price tag, notebook) are both seen.
+- `graphicDelaySec` also holds a message bubble until the line is spoken. The call-to-action card takes a `size` for longer phrases.
+- Transcribe first and trust the words, not the file name: two of Keisha's file names were swapped.
+- A clip still "in progress" after about 3 minutes has stalled: drop the job and send a simpler prompt.
+
 ## 1.2.3 (December 2026)
 - Voice speed is 1.05x at most. If a reel runs over 45 seconds, a line is cut instead of speeding Keisha up.
 - Hook text can show in full from the first frame (`hook: true`), key phrase in teal.

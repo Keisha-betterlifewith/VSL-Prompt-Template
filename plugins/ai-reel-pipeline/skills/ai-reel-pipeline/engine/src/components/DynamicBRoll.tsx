@@ -14,7 +14,7 @@ const Segment: React.FC<{ seg: BRollSegment; frames: number; cf: number }> = ({ 
     {seg.video ? <OffthreadVideo muted src={staticFile(`broll/clips/${seg.video}`)} startFrom={Math.round((seg.videoStartSec ?? 0) * FPS)} style={style} /> : null}
     {seg.image ? <Img src={staticFile(`broll/${seg.image}`)} style={style} /> : null}
     {seg.graphic ? <Sequence from={Math.round((seg.graphicDelaySec ?? 0) * FPS)}><Graphic seg={seg} /></Sequence> : null}
-    {seg.bubble ? <Bubble text={seg.bubble} /> : null}
+    {seg.bubble ? <Sequence from={Math.round((seg.graphicDelaySec ?? 0) * FPS)}><Bubble text={seg.bubble} /></Sequence> : null}
   </AbsoluteFill>;
 };
 

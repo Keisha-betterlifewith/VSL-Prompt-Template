@@ -19,6 +19,8 @@ def split(ph):
             opts.append(((n - 16) ** 2 + 40 + best[j][0], [ph[i:j]] + best[j][1]))
         best[i] = min(opts, key=lambda o: o[0])
     return best[0][1]
+for a, b in zip(W, W[1:]):
+    if not b["word"]: a["end"] = b["end"]
 W = [w for w in W if w["word"]]      # a word fixed to "" is dropped
 caps, ph = [], []
 for k, w in enumerate(W):
