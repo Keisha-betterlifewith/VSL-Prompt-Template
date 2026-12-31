@@ -1,0 +1,13 @@
+.env
+node_modules/
+.venv/
+out/
+raw-footage/
+public/avatars/
+public/broll/
+pipeline/output/
+heygen/heygen_config.json
+heygen/output/
+ai-video-exploration/config.json
+ai-video-exploration/outputs/
+__pycache__/
