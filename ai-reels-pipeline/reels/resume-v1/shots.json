@@ -1,0 +1,75 @@
+{
+ "style_prefix": "Vertical UGC-style smartphone footage, handheld with slight natural sway, realistic natural light, authentic lived-in setting, true-to-life skin texture. One continuous single-camera shot, no cuts. Medium shot: every face, and the hands, stay within the vertical middle of the frame with plenty of empty space above and below. Nobody talks to the camera. The footage fills the entire vertical frame edge to edge, with no borders or graphics. No on-screen text, no captions, no logos.",
+ "shots": [
+  {
+   "name": "r01-last-line",
+   "duration": "3s",
+   "prompt": "A sunlit kitchen table. An attractive Black woman in her 40s with shoulder-length locs and a teal blouse holds a printed page and slowly runs one finger down to the very bottom of it. The page is seen from behind."
+  },
+  {
+   "name": "r02-fill-page",
+   "duration": "3s",
+   "prompt": "Night at a small home desk with a warm lamp. An attractive Black man in his 30s with a short beard and a grey henley types a few words on a laptop, stops, and shrugs. The screen faces away from the camera."
+  },
+  {
+   "name": "r03-build-on",
+   "duration": "3s",
+   "prompt": "A bright studio. An attractive Black woman in her 30s with a honey-brown afro and a white blazer pins a small blank card to the center of a cork board, steps back and nods."
+  },
+  {
+   "name": "r04-degree",
+   "duration": "3s",
+   "prompt": "A home office. An attractive Black woman in her 50s with a silver tapered cut and a navy blouse looks from a framed certificate on the shelf to an opened envelope in her hand and sighs."
+  },
+  {
+   "name": "r05-three-words",
+   "duration": "4s",
+   "prompt": "A modern break room. An attractive Black woman in her 30s with long box braids and an emerald blouse shows a younger Black man how to use a coffee machine, and he nods."
+  },
+  {
+   "name": "r06-scared",
+   "duration": "4s",
+   "prompt": "The glass entrance of an office. An attractive Black man in his 20s with short twists and a crisp light blue shirt stops just inside the door, grips his bag strap and looks around nervously."
+  },
+  {
+   "name": "r07-because-of-you",
+   "duration": "3s",
+   "prompt": "A reception desk. An attractive Black woman in her 40s with a curly bob and a rust blazer steps back proudly as a younger Black woman in a cream blouse confidently helps at the desk by herself."
+  },
+  {
+   "name": "r08-promoted",
+   "duration": "4s",
+   "prompt": "A meeting room. A smiling Black man in a new charcoal suit shakes hands with an older Black man in a grey suit. Beside them an attractive Black woman in her 30s with a low bun and a plum blazer claps politely, then her smile fades."
+  },
+  {
+   "name": "r09-tonight",
+   "duration": "3s",
+   "prompt": "Evening on a cozy sofa. An attractive Black woman in her 30s with cornrows and a mustard cardigan opens a laptop on her knees and leans in. The screen faces away from the camera."
+  },
+  {
+   "name": "r10-ask",
+   "duration": "4s",
+   "prompt": "Close view over a wooden desk at night. The hands of a Black man in a rolled white sleeve type steadily on a laptop keyboard beside a cup of tea. The screen is out of view."
+  },
+  {
+   "name": "r11-thats-easy",
+   "duration": "5s",
+   "prompt": "A bright dining nook. An attractive Black woman in her 40s with a high puff and a coral blouse reads her laptop, raises her eyebrows in surprise, then laughs and waves one hand as if it is nothing. The screen faces away from the camera."
+  },
+  {
+   "name": "r12-years",
+   "duration": "3s",
+   "prompt": "A small workshop. An attractive Black man in his 50s with a grey beard and a denim shirt turns the pages of a thick, worn notebook and smiles quietly."
+  },
+  {
+   "name": "r13-google",
+   "duration": "3s",
+   "prompt": "A dark bedroom lit only by a phone. An attractive Black woman in her 20s with a satin bonnet sits up in bed scrolling on her phone and rubs her forehead, frustrated. The phone screen faces away from the camera."
+  },
+  {
+   "name": "r15-comment",
+   "duration": "4s",
+   "prompt": "A sunny balcony with plants. An attractive Black woman in her 30s with a sleek ponytail and a camel blazer types on her phone with both thumbs and smiles. The phone screen faces away from the camera."
+  }
+ ]
+}
