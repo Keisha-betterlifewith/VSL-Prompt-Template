@@ -55,9 +55,9 @@ const CountWords: React.FC<{ words: { text: string; at: number }[]; accent?: num
   </Bg>;
 };
 
-const Cta: React.FC<{ keyword: string; revealSec: number; offer: string; size?: number }> = ({ keyword, revealSec, offer, size = 190 }) => {
+const Cta: React.FC<{ keyword: string; revealSec: number; offer: string; size?: number; low?: boolean }> = ({ keyword, revealSec, offer, size = 190, low }) => {
   const f = useCurrentFrame(); const a = pop(f); const b = pop(f, Math.round(revealSec * FPS)); const pulse = 1 + 0.025 * Math.sin(f / 4);
-  return <Bg>
+  return <Bg low={low}>
     <div style={{ fontSize: 66, fontWeight: 800, color: '#fff', opacity: Math.min(1, a) }}>Comment</div>
     <div style={{ background: COLORS.gold, borderRadius: 40, padding: '6px 74px 18px', fontSize: size, whiteSpace: 'nowrap', fontWeight: 900, color: COLORS.black, letterSpacing: '-0.03em', transform: `scale(${a * pulse})`, margin: '12px 0 44px' }}>{keyword}</div>
     <div style={{ background: COLORS.cream, borderRadius: 30, padding: '20px 48px 28px', transform: `translateY(${(1 - b) * 120}px)`, opacity: Math.min(1, b), textAlign: 'center' }}>
