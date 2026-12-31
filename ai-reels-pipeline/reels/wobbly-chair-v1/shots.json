@@ -1,0 +1,85 @@
+{
+ "style_prefix": "Vertical UGC-style smartphone footage, handheld with slight natural sway, realistic natural light, authentic lived-in setting, true-to-life skin texture. One continuous single-camera shot, no cuts. Medium shot: every face, and the hands, stay within the vertical middle of the frame with plenty of empty space above and below. Nobody talks to the camera. The footage fills the entire vertical frame edge to edge, with no borders or graphics. No on-screen text, no captions, no logos.",
+ "shots": [
+  {
+   "name": "w01-price-tag",
+   "duration": "3s",
+   "prompt": "A bright garage doorway. An attractive Black woman in her 30s with a honey-brown curly afro and a cream blazer ties a small blank paper tag to an old wooden chair that wobbles under her hand, and gives it a proud pat."
+  },
+  {
+   "name": "w02-stranger",
+   "duration": "4s",
+   "prompt": "A sunny driveway. An attractive Black man in his 30s with a low fade and an olive button-down hands an old wooden chair to a smiling Black woman in a denim jacket, who takes it happily."
+  },
+  {
+   "name": "w03-fifteen-years",
+   "duration": "4s",
+   "prompt": "Home office. An attractive Black woman in her 40s with a sleek silver bob and a burgundy blazer types on a laptop, stops, winces and lifts her hands away from the keys. The screen faces away from the camera."
+  },
+  {
+   "name": "w04-fraud",
+   "duration": "3s",
+   "prompt": "Home office. An attractive Black man in his 30s with glasses and a navy sweater sits at a desk, lowers his eyes and sighs, unsure of himself."
+  },
+  {
+   "name": "w05-garage",
+   "duration": "6s",
+   "prompt": "A tidy garage with warm light. An attractive Black woman in her 30s with long knotless braids and a rust blouse pulls a dust sheet off an old wooden chair, then laughs softly at herself as something dawns on her."
+  },
+  {
+   "name": "w06-degree",
+   "duration": "3s",
+   "prompt": "Living room. An attractive Black man in his 40s with a grey-flecked beard and a tan blazer sets a black graduation cap on the seat of an old wooden chair, steps back and shakes his head, amused."
+  },
+  {
+   "name": "w07-who-am-i",
+   "duration": "3s",
+   "prompt": "A softly lit hallway. An attractive Black woman in her 30s with a short natural cut and a white blouse looks at her own reflection in a round mirror, uncertain."
+  },
+  {
+   "name": "w08-price-firm",
+   "duration": "5s",
+   "prompt": "Kitchen counter. An attractive Black woman in her 40s with shoulder-length locs and a green satin shirt reads her phone, raises one eyebrow, shakes her head no with a playful smile and types a short reply. The phone screen faces away from the camera."
+  },
+  {
+   "name": "w09-asked",
+   "duration": "5s",
+   "prompt": "A cozy cafe table. Two attractive Black women in their 30s in business casual; one with a low bun leans in and asks a sincere question, the other with a curly bob looks caught off guard."
+  },
+  {
+   "name": "w10-dont-worry",
+   "duration": "3s",
+   "prompt": "An office lobby. An attractive Black man in his 30s with short twists and a light grey suit waves one hand as if to say it is nothing, with a polite smile that fades."
+  },
+  {
+   "name": "w11-listing",
+   "duration": "3s",
+   "prompt": "Morning light at a dining table. An attractive Black woman in her 30s with a headwrap and a mustard sweater uncaps a pen and begins writing in an open notebook, focused. No readable writing."
+  },
+  {
+   "name": "w12-who-needs-it",
+   "duration": "3s",
+   "prompt": "A small bright studio. An attractive Black woman in her 50s with a grey afro and a teal blazer shows a younger Black man something in an open binder, and he nods, relieved to understand."
+  },
+  {
+   "name": "w13-voice",
+   "duration": "3s",
+   "prompt": "Dusk by a window. An attractive Black woman in her 30s with cornrows and a black blazer closes her eyes and takes a slow breath, steadying herself."
+  },
+  {
+   "name": "w14-firm",
+   "duration": "3s",
+   "prompt": "A sunlit office. An attractive Black man in his 40s with a shaved head and a white shirt with rolled sleeves folds his arms, lifts his chin and smiles, calm and certain."
+  },
+  {
+   "name": "w15-comment",
+   "duration": "5s",
+   "prompt": "A sofa by a leafy plant. An attractive Black woman in her 20s with a high puff and a coral blazer thinks for a moment, smiles as an idea comes to her, and types on her phone with both thumbs. The phone screen faces away from the camera."
+  },
+  {
+   "name": "w16-great",
+   "duration": "3s",
+   "prompt": "Golden hour on a quiet street. An attractive Black woman in her 30s with long wavy hair and an ivory blazer walks slowly toward the camera and smiles with joy."
+  }
+ ]
+}

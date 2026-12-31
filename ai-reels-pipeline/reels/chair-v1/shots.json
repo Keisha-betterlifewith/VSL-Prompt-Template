@@ -1,0 +1,77 @@
+{
+ "style_prefix": "Vertical UGC-style smartphone footage, handheld with slight natural sway, realistic natural light, authentic lived-in setting, true-to-life skin texture. One continuous single-camera shot, no cuts. Medium shot: every face, and the hands, stay within the vertical middle of the frame with plenty of empty space above and below. Nobody talks to the camera. The footage fills the entire vertical frame edge to edge, with no borders or graphics. No on-screen text, no captions, no logos.",
+ "shots": [
+  {
+   "name": "s01-working-free",
+   "duration": "3s",
+   "prompt": "An attractive Black woman in her early 30s with natural curly hair and a cream sweater stands at her sunlit kitchen counter. Her phone buzzes, she reads it and exhales with a tired, knowing half-smile."
+  },
+  {
+   "name": "s02-customers",
+   "duration": "4s",
+   "prompt": "An attractive Black man in his mid 30s with a short beard and olive shirt sits beside a Black female friend with braids at a home dining table, patiently showing her something on a laptop as she nods."
+  },
+  {
+   "name": "s03-invoice",
+   "duration": "3s",
+   "prompt": "Use the attached image as the reference for setting, wardrobe style and mood. In a bright upscale lobby, an attractive Black woman in her 30s in a cream blazer hands a one-page invoice to another attractive Black woman in her late 20s in a stylish blue denim suit. Both wear casual, stylish business attire. The second woman takes the page, looks at it and nods with a warm smile. The paper is the focus, passing between them in the middle of the frame.",
+   "ref": "raw-footage/refs/invoice.jpg"
+  },
+  {
+   "name": "s04-real-quick",
+   "duration": "4s",
+   "prompt": "An attractive Black woman in her 30s with a sleek low bun and a rust-colored blouse sits on her couch about to relax with a book. Her phone lights up, she looks at it, closes the book and picks the phone up."
+  },
+  {
+   "name": "s05-never-quick",
+   "duration": "3s",
+   "prompt": "Close view of a Black man's hands and wristwatch beside a cooling cup of coffee; he checks the time and shakes his head, his face softly visible, evening light."
+  },
+  {
+   "name": "s06-resume-night",
+   "duration": "3s",
+   "prompt": "Late at night, an attractive Black man in his late 20s with a low fade and a grey hoodie works on a laptop at a small desk lit by one warm lamp and the screen glow, dark window behind him. He rubs his tired eyes and keeps typing."
+  },
+  {
+   "name": "s08-its-nothing",
+   "duration": "5s",
+   "prompt": "Two attractive Black friends in their 30s in a bright living room: a woman with a short natural haircut thanks a man with a neat beard, touching his arm with real gratitude. He laughs modestly and waves his hand as if to say it was nothing."
+  },
+  {
+   "name": "s09-teaching",
+   "duration": "3s",
+   "prompt": "Use the attached image as the reference for setting, wardrobe style and mood. Two attractive Black women in their 30s sit across a wooden cafe table with coffee, notebooks and a laptop, lush plants behind them. The woman in the cream blazer is teaching: she explains with warm, confident hand gestures and points to the notebook, while the woman in the black blazer listens closely, takes notes and smiles as it clicks.",
+   "ref": "raw-footage/refs/teaching.jpg"
+  },
+  {
+   "name": "s10-open-chat",
+   "duration": "7s",
+   "prompt": "An attractive Black woman in her late 20s with a short natural haircut and a denim shirt sits cross-legged on her bed with a laptop, typing thoughtfully, pausing to think, then typing again. The screen is not visible."
+  },
+  {
+   "name": "s11-seven-words",
+   "duration": "3s",
+   "prompt": "An attractive Black man in his 30s with short locs and glasses reads his laptop at a home desk, then leans back with raised eyebrows as a realization lands."
+  },
+  {
+   "name": "s12-teach-it",
+   "duration": "5s",
+   "prompt": "An attractive Black woman in her 30s with braids and a mustard top sits at a tidy home desk with plants, teaching on a video call on her laptop. She gestures warmly and confidently while explaining."
+  },
+  {
+   "name": "s13-first-student",
+   "duration": "5s",
+   "prompt": "An attractive Black woman in her 40s with silver-streaked natural hair walks through a park while on a phone call, listening, then stops and smiles with quiet pride as she realizes her own value."
+  },
+  {
+   "name": "s14-comment-plan",
+   "duration": "5s",
+   "prompt": "An attractive Black woman in her 30s with long knotless braids and a gold blouse opens a blank planner on a bright desk, writes in it with focus, and turns a page with an optimistic smile. The writing is not readable."
+  },
+  {
+   "name": "s15-go-be-great",
+   "duration": "3s",
+   "prompt": "An attractive Black woman in her 30s in a stylish teal blazer steps out of her front door into morning sunlight, lifts her chin and walks forward with a confident smile."
+  }
+ ]
+}
